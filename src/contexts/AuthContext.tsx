@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, useRef, useCallback } from 'react';
+import { createContext, useContext, useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useRouter } from 'next/navigation';
 
@@ -76,9 +76,17 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const profileFetchedForRef = useRef<string | null>(null);
   const explicitSignOutRef = useRef(false);
   const router = useRouter();
-  const supabase = createClient();
+  const supabase = useMemo(() => {
+    if (typeof window === 'undefined') return null;
+    try {
+      return createClient();
+    } catch {
+      return null;
+    }
+  }, []);
 
   const fetchProfile = useCallback(async (userId: string): Promise<UserProfile | null> => {
+    if (!supabase) return null;
     try {
       const { data, error } = await supabase
         .from('user_profiles')
@@ -111,7 +119,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     if (inactivityTimer.current) clearTimeout(inactivityTimer.current);
     profileFetchedForRef.current = null;
     clearProfileCache();
-    supabase.auth.signOut().catch(() => {});
+    supabase?.auth.signOut().catch(() => {});
     setUser(null);
     setProfile(null);
     router.replace('/login');
@@ -140,6 +148,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   // Auth state listener — only runs once on mount
   useEffect(() => {
     // Safety net: never leave the app stuck in a loading state if getSession() hangs
+    if (!supabase) {
+      setLoading(false);
+      setSessionReady(true);
+      return;
+    }
+
     const readyFallback = setTimeout(() => {
       setLoading(false);
       setSessionReady(true);
@@ -243,6 +257,10 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     });
 
   const signIn = async (username: string, password: string) => {
+    if (!supabase) {
+      throw new Error('Sign in is temporarily unavailable. Please try again later.');
+    }
+
     // Step 1: resolve username -> email. Retry on transient errors so a slow
     // or cold backend is not reported as "Username not found".
     let email: string | null = null;
