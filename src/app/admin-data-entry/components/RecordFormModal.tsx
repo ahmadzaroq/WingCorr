@@ -67,6 +67,7 @@ export default function RecordFormModal({
     await new Promise((r) => setTimeout(r, 400));
     const record: CorrosionRecord = {
       id: existingRecord?.id ?? generateId(),
+      wingSection: existingRecord?.wingSection ?? '',
       sparLocation: data.sparLocation.trim(),
       ribLocation: data.ribLocation.trim(),
       nominalThickness1: parseFloat(data.nominalThickness1),

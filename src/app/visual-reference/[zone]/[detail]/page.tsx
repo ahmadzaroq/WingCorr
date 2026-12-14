@@ -957,12 +957,11 @@ export default function ZoneDetailPage() {
               maxScale={5}
               limitToBounds={true}
               centerOnInit={true}
-              onTransformed={(_, state) => setCurrentScale(state.scale)}
-              wheel={{ step: 0.05, smoothStep: 0.005 }}
+              onTransform={(_, state) => setCurrentScale(state.scale)}
+              wheel={{ step: 0.05 }}
               pinch={{ step: 5 }}
               doubleClick={{ disabled: false, step: 0.7 }}
               smooth={true}
-              alignmentAnimation={{ sizeX: 0, sizeY: 0 }}
               zoomAnimation={{ size: 0.1, disabled: false, animationTime: 200, animationType: 'easeOut' }}
               panning={{ disabled: isAdminMode && (isDrawingHotzone || !!reshapingHotzone) }}
             >

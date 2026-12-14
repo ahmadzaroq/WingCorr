@@ -92,7 +92,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         .from('user_profiles')
         .select('id, username, employee_id, role')
         .eq('id', userId)
-        .single();
+        .maybeSingle();
       if (error || !data) return null;
       return {
         id: data.id,
