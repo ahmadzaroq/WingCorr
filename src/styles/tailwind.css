@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #F4F6FA;
+  --foreground: #0D1B2E;
+  --primary: #0A2E5C;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E8F0FB;
+  --secondary-foreground: #0A2E5C;
+  --accent: #E8A020;
+  --accent-foreground: #FFFFFF;
+  --muted: #EEF1F7;
+  --muted-foreground: #5A6A82;
+  --card: #FFFFFF;
+  --card-foreground: #0D1B2E;
+  --border: #D4DCE8;
+  --input: #E8EDF5;
+  --ring: #0A2E5C;
+  --radius: 10px;
+  --font-sans: var(--font-dm-sans), 'DM Sans', sans-serif;
+
+  --success: #166534;
+  --success-bg: #DCFCE7;
+  --warning: #92400E;
+  --warning-bg: #FEF3C7;
+  --danger: #991B1B;
+  --danger-bg: #FEE2E2;
+  --info: #1E40AF;
+  --info-bg: #DBEAFE;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6, p {
+    margin: 0;
+  }
+}
+
+@layer utilities {
+  .text-hero-xl {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1.15;
+    font-weight: 700;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .result-card-enter {
+    animation: resultCardIn 0.25s ease-out forwards;
+  }
+
+  @keyframes resultCardIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fade-in {
+    animation: fadeIn 0.2s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .slide-up {
+    animation: slideUp 0.2s ease-out forwards;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .modal-overlay-enter {
+    animation: overlayIn 0.15s ease-out forwards;
+  }
+
+  @keyframes overlayIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .modal-content-enter {
+    animation: modalIn 0.2s ease-out forwards;
+  }
+
+  @keyframes modalIn {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+}
+
+@media print {
+  /* Hide everything except the evaluation content */
+  body > * {
+    display: none !important;
+  }
+
+  /* Show the main app wrapper */
+  body > #__next {
+    display: block !important;
+  }
+
+  /* Hide topbar and non-content elements */
+  header,
+  nav,
+  [data-topbar],
+  .no-print {
+    display: none !important;
+  }
+
+  /* Reset backgrounds for print */
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* Make the evaluation card print-friendly */
+  .bg-card {
+    background: #fff !important;
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+  }
+
+  /* Hide action buttons in print */
+  button {
+    display: none !important;
+  }
+
+  /* Ensure content is visible */
+  .bg-primary {
+    background: #0A2E5C !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Page break handling */
+  .divide-y > * {
+    page-break-inside: avoid;
+  }
+}
