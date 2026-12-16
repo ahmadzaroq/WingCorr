@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" role="img" aria-labelledby="title desc">
+  <title id="title">E190 exterior concept</title>
+  <desc id="desc">A stylized three-quarter exterior concept of an Embraer E190 regional passenger aircraft for DoorCorr planning.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17212b"/>
+      <stop offset="1" stop-color="#070b10"/>
+    </linearGradient>
+    <linearGradient id="fuselage" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="0.42" stop-color="#cbd5e1"/>
+      <stop offset="1" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="belly" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#334155"/>
+      <stop offset="0.5" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2e8f0"/>
+      <stop offset="0.65" stop-color="#94a3b8"/>
+      <stop offset="1" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="window" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#263f52"/>
+      <stop offset="1" stop-color="#0b1722"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+
+  <rect width="1400" height="800" fill="url(#sky)"/>
+  <ellipse cx="720" cy="650" rx="520" ry="54" fill="#000" opacity=".6" filter="url(#shadow)"/>
+  <path d="M170 609 C415 574 1012 574 1240 621" fill="none" stroke="#334155" stroke-width="2" opacity=".7"/>
+
+  <g transform="translate(30 30)">
+    <!-- far wing and tail surfaces -->
+    <path d="M575 386 L875 173 L916 178 L694 422 Z" fill="#64748b" stroke="#1e293b" stroke-width="4"/>
+    <path d="M1000 365 L1157 255 L1180 264 L1052 405 Z" fill="url(#wing)" stroke="#334155" stroke-width="4"/>
+    <path d="M1053 341 L1176 267 L1194 281 L1090 363 Z" fill="#b8c4d1" opacity=".75"/>
+    <!-- vertical tail -->
+    <path d="M1049 365 L1113 109 L1165 104 L1150 386 Z" fill="url(#wing)" stroke="#334155" stroke-width="5"/>
+    <path d="M1113 111 L1165 105 L1158 141 L1107 149 Z" fill="#0f5f73"/>
+    <!-- main near wing -->
+    <path d="M595 413 L284 664 L235 659 L515 377 Z" fill="url(#wing)" stroke="#334155" stroke-width="6"/>
+    <path d="M522 417 L280 640" fill="none" stroke="#f8fafc" stroke-width="5" opacity=".45"/>
+    <!-- near engine nacelle -->
+    <g>
+      <path d="M575 463 C620 445 696 452 716 489 L716 565 C694 598 609 595 574 560 Z" fill="#475569" stroke="#0f172a" stroke-width="6"/>
+      <ellipse cx="645" cy="485" rx="70" ry="27" fill="#94a3b8" stroke="#0f172a" stroke-width="5"/>
+      <ellipse cx="645" cy="484" rx="51" ry="19" fill="#0b1722"/>
+      <ellipse cx="645" cy="484" rx="17" ry="7" fill="#64748b"/>
+      <path d="M588 532 C625 549 682 550 710 531" fill="none" stroke="#cbd5e1" stroke-width="3" opacity=".7"/>
+    </g>
+    <!-- fuselage -->
+    <path d="M132 446 C174 389 285 351 459 333 C643 314 925 312 1096 349 C1191 370 1251 402 1264 438 C1252 475 1191 504 1088 527 C886 570 568 570 355 542 C243 527 166 492 132 446 Z" fill="url(#fuselage)" stroke="#0f172a" stroke-width="7"/>
+    <!-- lower belly -->
+    <path d="M137 453 C264 522 461 548 691 543 C927 538 1127 508 1257 448 C1238 491 1168 523 1081 544 C867 596 536 590 324 552 C221 534 160 500 137 453 Z" fill="url(#belly)" opacity=".92"/>
+    <!-- nose highlight -->
+    <path d="M143 442 C190 390 288 357 430 339 C343 371 289 418 276 474 C230 467 178 457 143 442 Z" fill="#ffffff" opacity=".38"/>
+    <!-- cockpit -->
+    <path d="M151 431 C190 384 237 365 294 354 L316 365 L288 425 L189 449 Z" fill="url(#window)" stroke="#17212b" stroke-width="5"/>
+    <path d="M221 371 L249 363 L242 412 L188 431" fill="#6b8796" opacity=".55"/>
+    <path d="M261 362 L292 355 L275 414 L244 414" fill="#6b8796" opacity=".5"/>
+    <!-- passenger windows -->
+    <g fill="url(#window)" stroke="#64748b" stroke-width="2" opacity=".96">
+      <path d="M365 361 l25 -3 l-5 25 l-25 3 z"/><path d="M405 356 l25 -2 l-3 25 l-25 2 z"/><path d="M445 352 l25 -2 l-2 25 l-25 2 z"/><path d="M485 348 l25 -1 l0 25 l-25 1 z"/><path d="M525 346 l25 0 l2 25 l-25 0 z"/><path d="M565 344 l25 0 l3 25 l-25 0 z"/><path d="M605 343 l25 0 l3 25 l-25 0 z"/><path d="M645 342 l25 0 l3 25 l-25 0 z"/><path d="M685 342 l25 1 l3 25 l-25 -1 z"/><path d="M725 342 l25 1 l3 25 l-25 -1 z"/><path d="M765 343 l25 2 l3 25 l-25 -2 z"/><path d="M805 344 l25 2 l4 25 l-25 -2 z"/><path d="M845 347 l25 3 l4 25 l-25 -3 z"/><path d="M885 351 l25 3 l5 25 l-25 -3 z"/><path d="M925 356 l25 4 l6 25 l-25 -4 z"/><path d="M965 363 l24 5 l7 24 l-24 -5 z"/><path d="M1004 371 l24 6 l8 23 l-24 -6 z"/>
+    </g>
+    <!-- doors -->
+    <g fill="none" stroke="#0f5f73" stroke-width="5">
+      <path d="M330 363 L352 360 L344 467 L321 465 Z"/><path d="M1008 372 L1030 378 L1042 483 L1018 487 Z"/>
+    </g>
+    <g fill="#0f5f73"><circle cx="337" cy="414" r="4"/><circle cx="1028" cy="432" r="4"/></g>
+    <!-- wing root and fairings -->
+    <path d="M498 383 C540 372 581 375 615 393 L588 449 L520 445 Z" fill="#94a3b8" opacity=".8"/>
+    <path d="M837 388 C878 381 918 384 951 396 L965 445 L887 447 Z" fill="#94a3b8" opacity=".72"/>
+    <!-- landing gear -->
+    <g stroke="#0f172a" stroke-width="8" fill="#111827">
+      <path d="M444 530 L426 617"/><path d="M918 525 L940 604"/><circle cx="425" cy="628" r="18"/><circle cx="950" cy="615" r="18"/><circle cx="425" cy="628" r="7" fill="#64748b"/><circle cx="950" cy="615" r="7" fill="#64748b"/>
+    </g>
+    <!-- inspection accents -->
+    <g fill="#38bdf8" opacity=".9">
+      <circle cx="337" cy="414" r="8"/><circle cx="1028" cy="432" r="8"/><circle cx="593" cy="416" r="8"/><circle cx="887" cy="416" r="8"/>
+    </g>
+    <g fill="none" stroke="#38bdf8" stroke-width="2" opacity=".45"><circle cx="337" cy="414" r="20"/><circle cx="1028" cy="432" r="20"/><circle cx="593" cy="416" r="20"/><circle cx="887" cy="416" r="20"/></g>
+  </g>
+  <text x="70" y="735" fill="#cbd5e1" font-family="Arial, sans-serif" font-size="18" letter-spacing="3">DOORCORR · E190 EXTERIOR CONCEPT</text>
+</svg>
